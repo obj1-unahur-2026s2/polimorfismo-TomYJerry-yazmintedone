@@ -10,13 +10,22 @@ estaFeliz->su energia es > a 50
 object tom {
     var energia=50
 
-method energia(){return energia}
+method energia(){return energia}      //-> es necesario este metodo de consulta ya que lo piden en caso de prueba
 method comer(raton){energia=energia + 12 + raton.peso()}
 method correr(metros) {energia=energia - (metros / 2)}
 
 method velocidadMaxima(){return 5 + energia/10}
 
 method estaFeliz(){return energia > 50 }
+
+method puedeCazar(distancia){return self.energia() > distancia / 2}
+
+method cazar(raton,distancia){
+    if(self.puedeCazar(distancia)){
+        self.correr(distancia)
+        self.comer(raton)
+    } 
+}
 }
 /*
 RATON 1
@@ -43,5 +52,12 @@ object nibbles {
 }
 
 object perez {
-
+    const peso=40
+    const pesoPorDiente=0.1
+    var cantidadDeDientes=5
+    
+    method peso(){return peso + (cantidadDeDientes * pesoPorDiente)}
+    
+    method cantidadDeDientes(){return cantidadDeDientes}
+    method recolectarDiente(cantidad){cantidadDeDientes=cantidadDeDientes + cantidad}
 }
